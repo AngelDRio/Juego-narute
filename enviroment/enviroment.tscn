@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://hf8lvhgltdva"]
+
+[ext_resource type="PackedScene" uid="uid://djqnch56j0uys" path="res://enviroment/floor.tscn" id="1_8l5cr"]
+[ext_resource type="PackedScene" uid="uid://kd0lrw10sa1o" path="res://player/player.tscn" id="1_knmal"]
+[ext_resource type="PackedScene" uid="uid://7xkuq4b6rwnd" path="res://coleccionable/coleccionable.tscn" id="3_5x5yc"]
+[ext_resource type="PackedScene" uid="uid://cs6sy2upf0ae1" path="res://fondo/fondo.tscn" id="3_lh0iu"]
+[ext_resource type="PackedScene" uid="uid://cg5gsf6ogf0k1" path="res://ene_static/cactus.tscn" id="5_ckdwk"]
+[ext_resource type="PackedScene" uid="uid://d02fivugli5bp" path="res://ene_dyn/ene_dyn_zombie.tscn" id="6_0jamg"]
+
+[node name="enviroment" type="Node2D" unique_id=185555534]
+
+[node name="player" parent="." unique_id=431445603 instance=ExtResource("1_knmal")]
+position = Vector2(58, 579)
+scale = Vector2(0.07, 0.07)
+
+[node name="fondo" parent="." unique_id=1902956342 instance=ExtResource("3_lh0iu")]
+scroll_ignore_camera_zoom = true
+
+[node name="coleccionable" type="Node2D" parent="." unique_id=645893205]
+
+[node name="moneda1" parent="coleccionable" unique_id=379987203 instance=ExtResource("3_5x5yc")]
+position = Vector2(269, 698)
+
+[node name="moneda2" parent="coleccionable" unique_id=180473874 instance=ExtResource("3_5x5yc")]
+position = Vector2(316, 577)
+
+[node name="moneda3" parent="coleccionable" unique_id=464359730 instance=ExtResource("3_5x5yc")]
+position = Vector2(772, 311)
+
+[node name="moneda4" parent="coleccionable" unique_id=1699908544 instance=ExtResource("3_5x5yc")]
+position = Vector2(941, 290)
+
+[node name="moneda5" parent="coleccionable" unique_id=1478010190 instance=ExtResource("3_5x5yc")]
+position = Vector2(1085, 44)
+
+[node name="floor" parent="." unique_id=74193014 instance=ExtResource("1_8l5cr")]
+
+[node name="ene_static" type="Node2D" parent="." unique_id=379173868]
+scale = Vector2(0.07, 0.07)
+
+[node name="cactus" parent="ene_static" unique_id=1160249017 instance=ExtResource("5_ckdwk")]
+position = Vector2(14728.571, 2485.7144)
+
+[node name="cactus2" parent="ene_static" unique_id=1672784003 instance=ExtResource("5_ckdwk")]
+position = Vector2(10371.429, 2500)
+
+[node name="cactus3" parent="ene_static" unique_id=352239528 instance=ExtResource("5_ckdwk")]
+position = Vector2(6500, 1828.5715)
+
+[node name="Cactus" parent="ene_static" unique_id=1917085710 instance=ExtResource("5_ckdwk")]
+position = Vector2(8371.429, 8328.571)
+
+[node name="Cactus2" parent="ene_static" unique_id=1248628589 instance=ExtResource("5_ckdwk")]
+position = Vector2(4300, 6285.7144)
+
+[node name="ene_dyn" type="Node2D" parent="." unique_id=707997130]
+scale = Vector2(0.07, 0.07)
+
+[node name="ene_dyn_zombie" parent="ene_dyn" unique_id=1929500823 instance=ExtResource("6_0jamg")]
+position = Vector2(4214.2856, 8242.857)
+
+[node name="ene_dyn_zombie2" parent="ene_dyn" unique_id=985795257 instance=ExtResource("6_0jamg")]
+position = Vector2(14514.285, 8242.857)
+
+[node name="ene_dyn_zombie3" parent="ene_dyn" unique_id=1064185779 instance=ExtResource("6_0jamg")]
+position = Vector2(2528.5715, 10028.571)

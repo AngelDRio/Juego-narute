@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://b6at3thfisrm5"]
+
+[ext_resource type="Script" uid="uid://wmmsdfqibcn" path="res://menu/menu.gd" id="1_pbjm4"]
+[ext_resource type="AudioStream" uid="uid://cm7mjgirlxrnb" path="res://menu/naruto.mp3" id="2_svuvw"]
+[ext_resource type="Texture2D" uid="uid://cwr8frajax402" path="res://menu/fondo.jpg" id="3_juveg"]
+[ext_resource type="FontFile" uid="uid://dypabfayuttyi" path="res://menu/fuente.otf" id="4_v6yed"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_s4hbh"]
+outline_size = 5
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_6fswf"]
+font = ExtResource("4_v6yed")
+font_size = 100
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[node name="menu" type="Control" unique_id=329941485]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pbjm4")
+
+[node name="audio_menu" type="AudioStreamPlayer2D" parent="." unique_id=1136901968]
+stream = ExtResource("2_svuvw")
+autoplay = true
+parameters/looping = false
+
+[node name="sprite_menu" type="Sprite2D" parent="." unique_id=727162842]
+position = Vector2(-0.9999995, -36.999992)
+scale = Vector2(1.0601852, 0.9895151)
+texture = ExtResource("3_juveg")
+centered = false
+
+[node name="vbox_menu" type="VBoxContainer" parent="." unique_id=2003467514]
+custom_minimum_size = Vector2(5, 5)
+layout_mode = 1
+offset_left = 31.0
+offset_top = 524.0
+offset_right = 257.0
+offset_bottom = 649.0
+
+[node name="lbl_opciones" type="Label" parent="vbox_menu" unique_id=523106709]
+layout_mode = 2
+text = "Opciones:"
+label_settings = SubResource("LabelSettings_s4hbh")
+
+[node name="btn_start" type="Button" parent="vbox_menu" unique_id=1920179865]
+layout_mode = 2
+text = "Start"
+
+[node name="btn_exit" type="Button" parent="vbox_menu" unique_id=1239895092]
+layout_mode = 2
+text = "Exit"
+
+[node name="lbl_menu" type="Label" parent="." unique_id=708879665]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 397.0
+offset_right = 281.0
+offset_bottom = 528.0
+text = "Narute"
+label_settings = SubResource("LabelSettings_6fswf")
+
+[connection signal="pressed" from="vbox_menu/btn_start" to="." method="_on_btn_start_pressed"]
+[connection signal="pressed" from="vbox_menu/btn_exit" to="." method="_on_btn_exit_pressed"]
